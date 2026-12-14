@@ -1,7 +1,7 @@
 // Caches the remote's shell so it opens instantly, even on bad signal.
 // API calls always go to the network.
-const CACHE = "xdrss-v12";
-const SHELL = ["/", "/index.html", "/app.css", "/app.js", "/manifest.webmanifest", "/icon-192.png", "/icon-180.png"];
+const CACHE = "xdrss-v13";
+const SHELL = ["/", "/index.html", "/app.css", "/app.js", "/manifest.webmanifest", "/icon-192.png?v=13", "/icon-180.png?v=13", "/icon-512.png"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
