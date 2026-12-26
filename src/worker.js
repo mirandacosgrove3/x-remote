@@ -18,9 +18,7 @@ const SG_HEADERS = {
 };
 
 // Every action the remote is allowed to send. Anything else is rejected.
-const KEYS = ["A", "B", "X", "Y", "Up", "Down", "Left", "Right", "Menu", "View", "Guide",
-  // Not in the documented list. Sent experimentally; the console may reject them.
-  "LeftTrigger", "RightTrigger", "LeftShoulder", "RightShoulder"];
+const KEYS = ["A", "B", "X", "Y", "Up", "Down", "Left", "Right", "Menu", "View", "Guide"];
 function buildCommand(action, value) {
   if (action.startsWith("key:")) {
     const k = action.slice(4);
@@ -40,8 +38,6 @@ function buildCommand(action, value) {
     case "play": return ["Media", "Play"];
     case "pause": return ["Media", "Pause"];
     case "next": return ["Media", "Next"];
-    case "ff": return ["Media", "FastForward"];
-    case "rewind": return ["Media", "Rewind"];
     case "previous": return ["Media", "Previous"];
     case "text":
       if (typeof value !== "string" || !value || value.length > 500) return null;

@@ -59,7 +59,7 @@
   // Only a runaway backlog (e.g. a stuck hold-repeat) gets trimmed.
   let inflight = 0;
   const LOG = [];
-  const SHORT = { "key:LeftTrigger": "LT", "key:RightTrigger": "RT", "key:LeftShoulder": "LB", "key:RightShoulder": "RB", rewind: "LT·REW", ff: "RT·FF", previous: "LB·PREV", next: "RB·NEXT" };
+  const SHORT = {};
   function logLine(action, ok, ms, detail) {
     const t = new Date().toTimeString().slice(0, 8);
     const name = (SHORT[action] || action.replace("key:", "")).padEnd(8);
@@ -78,30 +78,15 @@
         const ms = Math.round(performance.now() - t0);
         logLine(action, res.ok !== false, ms, res.ok === false && res.status ? JSON.stringify(res.status).slice(0, 120) : "");
         $("#ping").textContent = `${String(Math.round(performance.now() - t0)).padStart(3, "0")}ms`;
-        if (res.ok === false) toast(/Trigger|Shoulder|^ff$|^rewind$/.test(action) ? "CONSOLE IGNORED " + (SHORT[action] || action) : "Console reported an error", true);
+        if (res.ok === false) toast("Console reported an error", true);
         return res;
       })
       .catch((e) => {
         logLine(action, false, Math.round(performance.now() - t0), `${e.code || ""} ${e.message || ""}`.trim().slice(0, 160));
-        if (/Trigger|Shoulder|^ff$|^rewind$/.test(action) && e.code === "command_failed") toast("CONSOLE REJECTED " + (SHORT[action] || action) + ": cloud API may not support it", true);
-        else toast(explain(e), true);
+        toast(explain(e), true);
       })
       .finally(() => { inflight--; });
   }
-
-  // ---- trigger/bumper mode: real controller presses or media commands ----
-  const TRIG = {
-    buttons: { LT: "key:LeftTrigger", RT: "key:RightTrigger", LB: "key:LeftShoulder", RB: "key:RightShoulder" },
-    media: { LT: "rewind", RT: "ff", LB: "previous", RB: "next" },
-  };
-  function setTrigMode(mode) {
-    if (!TRIG[mode]) mode = "buttons";
-    store.set("trigMode", mode);
-    $$("[data-shoulder]").forEach((el) => { el.dataset.act = TRIG[mode][el.dataset.shoulder]; });
-    $$("#trigMode button").forEach((b) => b.classList.toggle("on", b.dataset.mode === mode));
-  }
-  $$("#trigMode button").forEach((b) => b.addEventListener("click", () => { setTrigMode(b.dataset.mode); toast(b.dataset.mode === "media" ? "TRIGGERS: MEDIA" : "TRIGGERS: CONTROLLER"); }));
-  setTrigMode(store.get("trigMode", "buttons"));
 
   // ---- press feedback + simple buttons ----
   function flash(el) {
@@ -163,14 +148,13 @@
   });
 
   // ---- toggles ----
-  let muted = false, playing = true;
+  let muted = false;
   $("#muteBtn").addEventListener("click", (e) => {
     flash(e.currentTarget); muted = !muted;
     send(muted ? "mute" : "unmute");
     $("#muteTxt").textContent = muted ? "UNMUTE" : "MUTE";
     e.currentTarget.classList.toggle("on", muted);
   });
-  $("#playBtn").addEventListener("click", (e) => { flash(e.currentTarget); playing = !playing; send(playing ? "play" : "pause"); });
 
   // ---- touch sensor (inside the SVG) ----
   const svg = $("#pad"), touch = $("#touch"), hit = $("#touchHit"), rip = $("#rip");

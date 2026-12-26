@@ -154,3 +154,6 @@ textarea, input { touch-action: manipulation; }
 .seg2 button + button { border-left: 1px solid var(--m-line); }
 .seg2 small { font: 9px var(--mono); letter-spacing: .14em; }
 .seg2 button.on { background: var(--m); color: #000; }
+#pad .inert { pointer-events: none; }
+#pad .inert .shape { stroke-opacity: .22; stroke-dasharray: 3 5; filter: none; }
+.quick { grid-template-columns: repeat(3, 1fr); }
