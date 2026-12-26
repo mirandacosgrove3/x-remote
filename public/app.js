@@ -76,7 +76,8 @@
     return api("/api/cmd", { method: "POST", body: JSON.stringify({ consoleId: consoleSel.id, action, value }) })
       .then((res) => {
         const ms = Math.round(performance.now() - t0);
-        logLine(action, res.ok !== false, ms, res.ok === false && res.status ? JSON.stringify(res.status).slice(0, 120) : "");
+        const reply = { status: res.status, result: res.result };
+        logLine(action, res.ok !== false, ms, JSON.stringify(reply).replace(/"/g, "").slice(0, 220));
         $("#ping").textContent = `${String(Math.round(performance.now() - t0)).padStart(3, "0")}ms`;
         if (res.ok === false) toast("Console reported an error", true);
         return res;
