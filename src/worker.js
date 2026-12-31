@@ -18,7 +18,9 @@ const SG_HEADERS = {
 };
 
 // Every action the remote is allowed to send. Anything else is rejected.
-const KEYS = ["A", "B", "X", "Y", "Up", "Down", "Left", "Right", "Menu", "View", "Guide"];
+const KEYS = ["A", "B", "X", "Y", "Up", "Down", "Left", "Right", "Menu", "View", "Guide",
+  // Not in the cloud remote's known button list. Confirmed by use in VLC; most other apps ignore them.
+  "LeftTrigger", "RightTrigger", "LeftShoulder", "RightShoulder"];
 function buildCommand(action, value) {
   if (action.startsWith("key:")) {
     const k = action.slice(4);

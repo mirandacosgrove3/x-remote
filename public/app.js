@@ -59,7 +59,7 @@
   // Only a runaway backlog (e.g. a stuck hold-repeat) gets trimmed.
   let inflight = 0;
   const LOG = [];
-  const SHORT = {};
+  const SHORT = { "key:LeftTrigger": "LT", "key:RightTrigger": "RT", "key:LeftShoulder": "LB", "key:RightShoulder": "RB" };
   function logLine(action, ok, ms, detail) {
     const t = new Date().toTimeString().slice(0, 8);
     const name = (SHORT[action] || action.replace("key:", "")).padEnd(8);
